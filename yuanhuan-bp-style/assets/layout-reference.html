@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>元环演示构图样例</title>
+<style>
+  :root { --p:#6850DC;--g:#A4DF38;--ink:#171717;--body:#505051;--rule:#DCD8E5;--wash:#F5F2FD;--pale:#E5DBF9 }
+  * { box-sizing:border-box }
+  body { margin:0;background:#f5f4f7;color:var(--ink);font:16px/1.5 "Funnel Display","MiSans","PingFang SC","Microsoft YaHei",Arial,sans-serif }
+  h1,h2,h3,p,figure,ol { margin:0 }
+  main { max-width:1264px;margin:auto;padding:28px 24px }
+  main > p { margin:6px 0 22px;color:var(--body) }
+  .example { container-type:inline-size;margin-bottom:28px }
+  .example > figcaption { margin:0 0 8px;color:var(--body);font-size:14px }
+  .slide {
+    --u:0.0833333cqw;
+    aspect-ratio:16/9;position:relative;overflow:hidden;background:white;
+    font-size:calc(19 * var(--u));line-height:1.36
+  }
+  .header {
+    position:absolute;left:6%;right:6%;top:calc(29 * var(--u));height:calc(69 * var(--u));
+    border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:flex-start;gap:calc(26 * var(--u))
+  }
+  .header h2 { margin:calc(6 * var(--u)) 0 0;font-size:calc(35 * var(--u));line-height:1.2;font-weight:700 }
+  .header.long h2 { font-size:calc(31 * var(--u)) }
+  .header img { margin-top:calc(8 * var(--u));height:calc(32.5 * var(--u));width:auto }
+  .page { position:absolute;right:6%;bottom:calc(9 * var(--u));color:var(--p);font-size:calc(15 * var(--u));font-weight:700 }
+  .cover-logo { position:absolute;left:6%;top:calc(23 * var(--u));height:calc(40 * var(--u));z-index:2 }
+  .cover-art {
+    position:absolute;inset:16% 7% 12% 53%;display:grid;align-items:center;justify-items:center;
+    background:var(--wash);border-left:calc(3 * var(--u)) solid var(--p)
+  }
+  .cover-art span { padding:calc(20 * var(--u));color:var(--p);font-weight:700;text-align:center }
+  .cover-art::after { content:"";position:absolute;right:0;bottom:0;width:43%;height:calc(5 * var(--u));background:var(--g) }
+  .cover-title { position:absolute;top:31%;left:6%;z-index:1 }
+  .cover-title h2 { font-size:calc(84 * var(--u));line-height:1.24 }
+  .cover-title p { margin-top:calc(26 * var(--u));color:#739E27;font-weight:700 }
+  .purple { color:var(--p) }
+  .green { color:#52772B }
+  .content { position:absolute;inset:calc(135 * var(--u)) 6% calc(53 * var(--u)) }
+  h3 { font-size:calc(23 * var(--u));line-height:1.22 }
+  .micro { color:var(--body);font-size:calc(16 * var(--u)) }
+  .paired { display:grid;grid-template-columns:1fr 1fr;gap:calc(44 * var(--u)) }
+  .cutline { padding-left:calc(28 * var(--u));border-left:1px solid var(--rule) }
+  .lavender { background:var(--wash);padding:calc(17 * var(--u)) calc(20 * var(--u)) }
+  .row { padding:calc(19 * var(--u)) 0;border-bottom:1px solid var(--rule) }
+  .row p { margin-top:calc(7 * var(--u)) }
+  .rule-top { border-top:calc(2 * var(--u)) solid var(--p) }
+  .takeaway { position:absolute;bottom:0;width:100%;padding:calc(14 * var(--u)) 0 0;border-top:1px solid var(--rule);text-align:center;font-weight:700 }
+  .ruler { display:grid;grid-template-columns:repeat(4,1fr);gap:calc(25 * var(--u));height:100%;position:relative }
+  .ruler::before { content:"";position:absolute;top:50%;width:100%;border-top:1px solid var(--p) }
+  .ruler article { position:relative;display:grid;grid-template-rows:1fr 1fr;gap:calc(35 * var(--u)) }
+  .ruler article::before { content:"";position:absolute;top:50%;transform:translateY(-50%);width:calc(11 * var(--u));height:calc(11 * var(--u));border-radius:50%;background:var(--g) }
+  .ruler .above { align-self:end }
+  .ruler h3 { margin-bottom:calc(9 * var(--u)) }
+  .ruler .marker { display:block;margin-top:calc(17 * var(--u));color:var(--p);font-weight:700 }
+  .process {
+    display:grid;grid-template-columns:1fr auto 1.15fr auto 1fr;align-items:center;
+    gap:calc(24 * var(--u));height:81%
+  }
+  .process .arrow { font-size:calc(36 * var(--u));color:#739E27;font-weight:700 }
+  .node { min-height:calc(206 * var(--u));padding:calc(29 * var(--u));display:grid;gap:calc(17 * var(--u));align-content:center;text-align:center }
+  .node.solid { background:var(--p);color:white }
+  .node.light { background:var(--wash);border:1px solid var(--p) }
+  .feedback { position:absolute;left:38%;right:8%;bottom:6%;border-bottom:calc(2 * var(--u)) solid var(--g);border-right:calc(2 * var(--u)) solid var(--g);text-align:center;padding:0 0 calc(8 * var(--u)) }
+  .comparison { display:grid;grid-template-columns:1.9fr 1fr;gap:calc(38 * var(--u)) }
+  .plot { height:calc(312 * var(--u));margin:calc(17 * var(--u)) 0;position:relative;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);background:repeating-linear-gradient(to bottom,white 0,white 19%,#e9e5ef 20%) }
+  .plot-band { position:absolute;left:9%;right:7%;top:34%;height:30%;border-radius:0 0 12% 77%;border-bottom:calc(4 * var(--u)) solid var(--p);transform:rotate(11deg) }
+  .plot-band.alternate { top:44%;border-color:#a49db8;transform:rotate(13deg) }
+  .plot-band.third { top:51%;border-color:#82ad32;transform:rotate(14deg) }
+  .plot span { position:absolute;right:0;bottom:calc(-26 * var(--u));font-size:calc(15 * var(--u));color:var(--body) }
+  .metric { font-size:calc(40 * var(--u));color:var(--p);font-weight:700 }
+  .facts { display:grid;grid-template-columns:repeat(3,1fr);gap:calc(30 * var(--u)) }
+  .facts h3 { color:var(--p);font-size:calc(27 * var(--u)) }
+  .wall { display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:calc(28 * var(--u));margin-top:calc(30 * var(--u));border-top:1px solid var(--rule);padding-top:calc(25 * var(--u)) }
+  .wall-tile { background:var(--wash);height:calc(82 * var(--u));display:grid;place-items:center;margin:calc(12 * var(--u)) 0 }
+  .levels { display:grid;grid-template-columns:calc(88 * var(--u)) 1fr;grid-template-rows:repeat(4,1fr);align-items:stretch }
+  .levels > div { display:flex;align-items:center;padding:0 calc(12 * var(--u));border-bottom:1px solid var(--rule) }
+  .levels > div:nth-child(2) { background:var(--wash);color:var(--p) }
+  .levels .target { justify-content:space-between }
+  .levels .star { color:#739E27;font-size:calc(30 * var(--u)) }
+  .levels .indent { padding-left:20% }
+  .levels .deep { padding-left:42% }
+  .evolving { display:grid;grid-template-columns:repeat(4,1fr);position:relative;gap:calc(18 * var(--u)) }
+  .evolving::before {
+    content:"";position:absolute;top:calc(25% + 16 * var(--u));left:0;width:100%;height:calc(48 * var(--u));
+    border-top:calc(3 * var(--u)) solid var(--p);border-radius:55% 0 0 0;transform:rotate(-9deg)
+  }
+  .evolving article { position:relative;padding-top:var(--drop);text-align:center }
+  .evolving article::before { content:"";display:block;margin:0 auto calc(23 * var(--u));height:calc(21 * var(--u));width:calc(21 * var(--u));border:calc(3 * var(--u)) solid var(--p);border-radius:50%;background:white }
+  .evolving .model { margin:calc(15 * var(--u)) auto;width:70%;height:calc(110 * var(--u));display:grid;place-items:center;text-align:center;color:var(--p);background:var(--wash);border:1px solid var(--p) }
+  .evolving article:nth-child(2) .model { border-radius:50%;width:52% }
+  .evolving article:nth-child(3) .model { border-radius:42% 42% 9% 9%;border-width:calc(2 * var(--u)) }
+  .evolving article:nth-child(4) .model { border-radius:50%;width:48%;border-color:#739E27;background:#F0F6E6 }
+  .matrix { display:grid;grid-template-columns:1fr 1.13fr 2fr;gap:calc(32 * var(--u));align-items:stretch;height:78% }
+  .matrix .stack { display:grid;gap:calc(14 * var(--u));grid-template-rows:repeat(2,1fr) }
+  .matrix .stack > div { display:grid;align-content:center }
+  .matrix .branch { position:relative;border-left:calc(4 * var(--u)) solid var(--p) }
+  .matrix .solid, .matrix .priorities { position:relative }
+  .matrix .solid::after, .matrix .branch::before, .matrix .branch::after {
+    content:"";position:absolute;top:50%;border-top:1px solid var(--p)
+  }
+  .matrix .solid::after { left:100%;width:calc(16 * var(--u)) }
+  .matrix .branch::before { right:100%;width:calc(20 * var(--u)) }
+  .matrix .branch::after { left:100%;width:calc(32 * var(--u)) }
+  .matrix .priorities::before {
+    content:"";position:absolute;left:calc(-16 * var(--u));top:23%;bottom:23%;
+    border-left:1px solid var(--p)
+  }
+  .delivery { position:absolute;bottom:2%;width:100%;padding:calc(12 * var(--u));background:#F0F6E6;text-align:center }
+  .rings-layout { display:grid;grid-template-columns:4fr 6fr;gap:calc(40 * var(--u));align-items:center }
+  .rings { width:98%;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--pale);background:var(--wash);border-radius:50% }
+  .rings div { width:76%;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--pale);background:var(--pale);border-radius:50% }
+  .rings b { width:71%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--p);color:white;font-size:calc(26 * var(--u)) }
+  .ring-list { display:grid;gap:calc(13 * var(--u)) }
+  .ring-list p:first-child { background:var(--p);color:white;font-weight:700 }
+</style>
+<main>
+  <h1>元环演示构图样例</h1>
+  <p>同一套品牌规范下的构图示例。所有示例文案、图形与数据位置均为教学占位。</p>
+  <figure class="example">
+    <figcaption>封面</figcaption>
+    <section class="slide">
+      <img class="cover-logo" src="metacircle-logo.png" alt="元环智能">
+      <div class="cover-art"><span>与演示主题对应的主图</span></div>
+      <div class="cover-title"><h2>技术命题<br><span class="purple">发展愿景</span></h2><p>一句话交代本次演示的主题</p></div>
+    </section>
+  </figure>
+  <figure class="example">
+    <figcaption>大证据图和指标窄栏</figcaption>
+    <section class="slide">
+      <header class="header long"><h2>实验趋势与<span class="purple">结果对照</span></h2><img src="metacircle-logo.png" alt="元环智能"></header>
+      <div class="content comparison">
+        <div><h3 class="purple">同一任务下的结果对照</h3><div class="plot" aria-label="占位趋势图"><i class="plot-band alternate"></i><i class="plot-band"></i><i class="plot-band third"></i><span>原图位置 · 趋势线为示意</span></div></div>
+        <div class="cutline"><div class="row"><h3>对照口径</h3><p class="micro">给出基线、指标方向和实验条件。</p></div><div class="row"><p class="metric">关键差异</p><p>注明对照值与单位。</p></div><div class="row"><h3>适用范围</h3><p class="micro">用短句写出该结果对应的任务。</p></div></div>
+      </div>
+      <span class="page">02</span>
+    </section>
+  </figure>
+  <figure class="example">
+    <figcaption>核心机制加回路</figcaption>
+    <section class="slide">
+      <header class="header"><h2>输入与输出之间的<span class="purple">核心机制</span></h2><img src="metacircle-logo.png" alt="元环智能"></header>
+      <div class="content">
+        <div class="process">
+          <div class="node rule-top"><h3>输入</h3><p>数据、任务与边界</p></div><span class="arrow">→</span>
+          <div class="node solid"><h3>核心过程</h3><p>关键变化与决策</p></div><span class="arrow">→</span>
+          <div class="node light"><h3 class="purple">输出与验证</h3><p>结果、指标或原图</p></div>
+        </div>
+        <p class="feedback green">← 验证结果反馈到核心过程</p>
+      </div>
+      <span class="page">03</span>
+    </section>
+  </figure>
+  <figure class="example">
+    <figcaption>时间轴上下交错</figcaption>
+    <section class="slide">
+      <header class="header"><h2>关键里程碑与<span class="purple">技术证据</span></h2><img src="metacircle-logo.png" alt="元环智能"></header>
+      <div class="content">
+        <div class="ruler">
+          <article><div></div><div><h3>早期探索</h3><p>写出起点或已有成果。</p><b class="marker">起点</b></div></article>
+          <article><div class="above"><h3>首次验证</h3><p>展示关键实验或原始图像。</p><b class="marker">验证</b></div><div></div></article>
+          <article><div></div><div><h3>能力扩展</h3><p>标明扩展所依赖的条件。</p><b class="marker">扩展</b></div></article>
+          <article><div class="above"><h3>应用里程碑</h3><p>用可归属的案例说明进展。</p><b class="marker">应用</b></div><div></div></article>
+        </div>
+      </div>
+      <span class="page">04</span>
+    </section>
+  </figure>
+  <figure class="example">
+    <figcaption>能力层级与参照</figcaption>
+    <section class="slide">
+      <header class="header"><h2>能力层级与<span class="purple">现阶段位置</span></h2><img src="metacircle-logo.png" alt="元环智能"></header>
+      <div class="content levels">
+        <div><b>上层</b></div><div class="target">目标能力与可验证标准 <b class="star">★</b></div>
+        <div><b>中层</b></div><div class="deep"><b class="purple">正在验证的能力</b></div>
+        <div><b>已有</b></div><div class="indent">当前成果与同层参照</div>
+        <div><b>基础</b></div><div>共同技术基础</div>
+      </div>
+      <span class="page">05</span>
+    </section>
+  </figure>
+  <figure class="example">
+    <figcaption>纵向沿革对齐右侧机制</figcaption>
+    <section class="slide">
+      <header class="header"><h2>阶段演进与<span class="purple">机制变化</span></h2><img src="metacircle-logo.png" alt="元环智能"></header>
+      <div class="content paired">
+        <div>
+          <div class="row"><h3 class="purple">起点</h3><p>标明起始问题和当时的研究条件。</p></div>
+          <div class="row"><h3 class="purple">转折</h3><p>写出使能力发生变化的技术进展。</p></div>
+          <div class="row"><h3 class="purple">当前阶段</h3><p>交代已经得到的结果和验证依据。</p></div>
+        </div>
+        <div class="cutline">
+          <div class="lavender row"><h3>技术假设</h3><p class="micro">研究对象与已有基础</p></div>
+          <div class="lavender row"><h3>系统变化</h3><p class="micro">以结构示意解释关键变化</p></div>
+          <div class="lavender row"><h3>结果验证</h3><p class="micro">对应的证据或产出</p></div>
+        </div>
+      </div>
+      <span class="page">06</span>
+    </section>
+  </figure>
+  <figure class="example">
+    <figcaption>同心能力边界与分层展开</figcaption>
+    <section class="slide">
+      <header class="header"><h2>能力边界与<span class="purple">分层交付</span></h2><img src="metacircle-logo.png" alt="元环智能"></header>
+      <div class="content rings-layout">
+        <div class="rings"><div><b>核心能力</b></div></div>
+        <div class="ring-list">
+          <p class="lavender">核心层 · 定义共用能力</p>
+          <p class="lavender">扩展层 · 标明组件、用途和覆盖范围</p>
+          <p class="lavender">应用层 · 对应使用者、场景和交付</p>
+          <div class="row rule-top"><h3>下一步验证</h3><p class="micro">填入时间、已有证据或计划状态。</p></div>
+        </div>
+      </div>
+      <span class="page">07</span>
+    </section>
+  </figure>
+  <figure class="example">
+    <figcaption>顶部结果加下部证据矩阵</figcaption>
+    <section class="slide">
+      <header class="header"><h2>成果概览与<span class="purple">外部证据</span></h2><img src="metacircle-logo.png" alt="元环智能"></header>
+      <div class="content">
+        <div class="facts"><div><h3>核心指标</h3><p class="micro">给出口径</p></div><div><h3>主要奖项</h3><p class="micro">给出授予方与年份</p></div><div><h3>成果应用</h3><p class="micro">简述结果与来源</p></div></div>
+        <div class="wall">
+          <div><h3 class="purple">成果目录</h3><div class="row">研究成果与链接</div><div class="row">公开报告与链接</div></div>
+          <div><h3>媒体或社区</h3><div class="wall-tile micro">证据原图</div><p class="micro">来源与时间</p></div>
+          <div><h3>会议与奖项</h3><div class="wall-tile micro">证据原图</div><p class="micro">来源与范围</p></div>
+        </div>
+      </div>
+      <span class="page">08</span>
+    </section>
+  </figure>
+  <figure class="example">
+    <figcaption>核心能力、优先方向、交付信息</figcaption>
+    <section class="slide">
+      <header class="header"><h2>应用场景与<span class="purple">优先落地路径</span></h2><img src="metacircle-logo.png" alt="元环智能"></header>
+      <div class="content">
+        <div class="matrix">
+          <div class="node solid"><h3>核心能力</h3><p>用于不同应用的共同基础</p></div>
+          <div class="stack priorities"><div class="lavender branch"><h3>优先方向一</h3><p class="micro">需求和应用对象</p></div><div class="lavender branch"><h3>优先方向二</h3><p class="micro">需求和应用对象</p></div></div>
+          <div class="stack"><div class="lavender"><h3>匹配的交付</h3><p class="micro">关联实际试点、数据和结果</p></div><div class="lavender"><h3>匹配的交付</h3><p class="micro">关联实际试点、数据和结果</p></div></div>
+        </div>
+        <p class="delivery green">共同验证流程　→　概念验证　→　试点与反馈</p>
+      </div>
+      <span class="page">09</span>
+    </section>
+  </figure>
+  <figure class="example">
+    <figcaption>沿一条路径推进的阶段形态</figcaption>
+    <section class="slide">
+      <header class="header long"><h2>能力演进与<span class="purple">产品化阶段</span></h2><img src="metacircle-logo.png" alt="元环智能"></header>
+      <div class="content">
+        <div class="evolving">
+          <article style="--drop:calc(185 * var(--u))"><h3>能力起点</h3><div class="model">输入与输出</div><p class="micro">实际任务与边界</p></article>
+          <article style="--drop:calc(137 * var(--u))"><h3>初步验证</h3><div class="model">核心能力</div><p class="micro">证据与条件</p></article>
+          <article style="--drop:calc(91 * var(--u))"><h3>系统扩展</h3><div class="model">组合模块</div><p class="micro">集成后的系统关系</p></article>
+          <article style="--drop:calc(50 * var(--u))"><h3>交付阶段</h3><div class="model">服务与应用</div><p class="micro">应用形态和验证状态</p></article>
+        </div>
+        <p class="takeaway green">阶段路径为概念示意</p>
+      </div>
+      <span class="page">10</span>
+    </section>
+  </figure>
+</main>
+</html>
